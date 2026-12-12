@@ -1,0 +1,84 @@
+Protel Design System Design Rule Check
+PCB File : C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc
+Date     : 2026/8/8
+Time     : 11:08:52
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
+   Violation between Clearance Constraint: (0.174mm < 0.2mm) Between Pad C1-2(48.1mm,22.3mm) on Top Layer And Track (48.1mm,21.292mm)(49.062mm,22.254mm) on Top Layer 
+   Violation between Clearance Constraint: (0.181mm < 0.2mm) Between Pad C13-1(48.1mm,21.25mm) on Top Layer And Track (47.16mm,21.24mm)(47.701mm,20.699mm) on Top Layer 
+   Violation between Clearance Constraint: (0.15mm < 0.2mm) Between Pad C13-1(48.1mm,21.25mm) on Top Layer And Track (47.701mm,20.699mm)(48.598mm,20.699mm) on Top Layer 
+   Violation between Clearance Constraint: (0.198mm < 0.2mm) Between Pad C13-2(49.1mm,21.25mm) on Top Layer And Track (48.1mm,21.292mm)(49.062mm,22.254mm) on Top Layer 
+   Violation between Clearance Constraint: (0.154mm < 0.2mm) Between Pad C5-1(72.455mm,21.488mm) on Top Layer And Track (72.525mm,20.508mm)(73.455mm,21.438mm) on Top Layer 
+   Violation between Clearance Constraint: (0.198mm < 0.2mm) Between Pad Q2-2(55.4mm,33.777mm) on Top Layer And Track (54.8mm,32mm)(54.8mm,35.6mm) on Top Layer 
+   Violation between Clearance Constraint: (0.198mm < 0.2mm) Between Pad Q4-2(49.412mm,33.777mm) on Top Layer And Track (48.812mm,32mm)(48.812mm,35.6mm) on Top Layer 
+   Violation between Clearance Constraint: (0.198mm < 0.2mm) Between Pad Q6-2(43.4mm,33.777mm) on Top Layer And Track (42.8mm,32mm)(42.8mm,35.6mm) on Top Layer 
+   Violation between Clearance Constraint: (0.198mm < 0.2mm) Between Pad Q8-2(37.375mm,33.777mm) on Top Layer And Track (36.775mm,32mm)(36.775mm,35.6mm) on Top Layer 
+   Violation between Clearance Constraint: (0.196mm < 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (72.132mm,23.318mm)(72.15mm,23.3mm) on Top Layer 
+   Violation between Clearance Constraint: (0.199mm < 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (73.453mm,21.491mm)(73.453mm,23.297mm) on Top Layer 
+   Violation between Clearance Constraint: (0.196mm < 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (73.45mm,23.3mm)(73.453mm,23.297mm) on Top Layer 
+   Violation between Clearance Constraint: (0.169mm < 0.2mm) Between Track (38.225mm,38.9mm)(38.225mm,47.125mm) on Top Layer And Via (38.8mm,44.2mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.194mm < 0.2mm) Between Track (42.8mm,32mm)(42.8mm,35.6mm) on Top Layer And Via (43.4mm,34.9mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.182mm < 0.2mm) Between Track (48.812mm,32mm)(48.812mm,35.6mm) on Top Layer And Via (49.4mm,34.9mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.168mm < 0.2mm) Between Track (54.4mm,23.8mm)(54.4mm,25.4mm) on Bottom Layer And Via (53.8mm,24.2mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.194mm < 0.2mm) Between Track (54.8mm,32mm)(54.8mm,35.6mm) on Top Layer And Via (55.4mm,34.9mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.191mm < 0.2mm) Between Track (70.75mm,20.05mm)(72.465mm,20.05mm) on Top Layer And Via (71.6mm,20.8mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.194mm < 0.2mm) Between Track (73.453mm,21.491mm)(73.453mm,23.297mm) on Top Layer And Via (72.7mm,22.3mm) from Top Layer to Bottom Layer 
+   Violation between Clearance Constraint: (0.162mm < 0.2mm) Between Via (23.8mm,14.2mm) from Top Layer to Bottom Layer And Via (24.4mm,13.8mm) from Top Layer to Bottom Layer 
+Rule Violations :20
+
+Processing Rule : Clearance Constraint (Gap=3mm) (Disabled)(InPoly),(OnLayer('Mechanical 1'))
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net GND Between Pad R17-1(46.65mm,32mm) on Top Layer And Pad C14-1(47.95mm,34.8mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad C17-1(41.925mm,34.8mm) on Top Layer And Via (43.4mm,34.9mm) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad R5-1(58.65mm,32mm) on Top Layer And Pad C2-1(59.95mm,34.8mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad R9-1(52.662mm,32mm) on Top Layer And Pad C3-1(53.962mm,34.8mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad C3-1(53.962mm,34.8mm) on Top Layer And Via (55.4mm,34.9mm) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad R28-1(56.6mm,26.1mm) on Top Layer And Pad R29-1(57.7mm,27.1mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Via (53.8mm,24.2mm) from Top Layer to Bottom Layer And Pad R28-1(56.6mm,26.1mm) on Top Layer 
+Rule Violations :7
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=10mm) (Preferred=0.254mm) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (IsPad)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=10mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.01mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0mm) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (Disabled)(All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mm) (InNamedPolygon('GND'))
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+
+Violations Detected : 27
+Waived Violations : 0
+Time Elapsed        : 00:00:00

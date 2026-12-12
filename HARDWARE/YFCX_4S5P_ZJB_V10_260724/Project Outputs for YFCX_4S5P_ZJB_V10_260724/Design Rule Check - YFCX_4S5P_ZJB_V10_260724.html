@@ -1,0 +1,425 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\ADAgile\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2026/8/8</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">11:08:52</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc" class="file"><acronym title="C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc">C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">27</td></tr>
+</table>
+</td>
+</table><a name="IDPIWRLHOKFVH3I5WYUET4GLUD1MB0K2TZ2VWIPMNRXYUS4TIHWNPJ"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5GL3FRW0UBQHJJ5C004EOGAWNCIOHURHWTR2S3OHNA0PP42ZOLVK">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">20</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVQQDRZIS4BN1JLKNV5I0WFBI4OHFZR1HFCQJYWGQIX2UISHKSLJJ">Clearance Constraint (Gap=3mm) (Disabled)(InPoly),(OnLayer('Mechanical 1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTZUWHIFRYZQ0CYQRMZULCV3TYEE0U1NJVM1HWNHJ10ALUYKRCAKO">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTDOIXA5Q4ZXNEBROYRVQSPX4UEIHTO22HTFU2WMO0XYT2KANVWIN">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">7</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDL5S1C5XUCK4SDTEMRUNX3QSI1F2FJXRELBDDNXKHWLWR1HTXZYOB">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOMWXUYZO3ND1LVS1DOQYAMRFGM1IIPHZ2KOV52N2D0EEX3C0Z31P">Width Constraint (Min=0.15mm) (Max=10mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2XXQSRHGNG5BGJXVPOC5L1YGPBXMVTDRMFBLEDG3SSDAJ3QVIHUN">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDKCUXJ3XT1KBFPQSLNGV2INA5OTKEWYHCJAUOJNIXSEECUL0WHZJ">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHMGEAIBPFTFLUIZWVS0CSZPVCFOJWWXKURBS2MU4TDXS5VW2GPG">Hole Size Constraint (Min=0.025mm) (Max=10mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVLVLP1KN352TNKQ4SLW5NCOLFC3JOK0T2QXHQKLYDCFBAH2XF2GD">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0O03ATMZPUMDCA4P3GZQ3WHDRFO4SYS2DU0LNMG32CDR34NDXOWC">Minimum Solder Mask Sliver (Gap=0.01mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIQHILJCZQX2MKMYBCR0X1C1ZGEFV0CEGUBFJPFFL0D3Z3QIDYQV">Silk To Solder Mask (Clearance=0mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDS40NLDN5EUL3O4SU0CVUCYZUZCXD225YVJM2DQEF4CHHYE0O2HUG">Silk to Silk (Clearance=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZCUYFQ0EAKGKWAHCD1GZ0SCYMA3J1153BIADKBHGVOWSK0G0OZL">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5BUFPCJNPPBSFSYVT5L2DMVR0NY03PFQS5N0G4EISNFVBHPKZECD">Board Clearance Constraint (Gap=0mm) (InNamedPolygon('GND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMK0JLASDEIKPF4P4BWR4HEOXXAJKHUVEI4LGV3WNRZQADAA23J">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">27</td>
+</tr>
+</table><br><a name="ID5GL3FRW0UBQHJJ5C004EOGAWNCIOHURHWTR2S3OHNA0PP42ZOLVK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=0.2mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901.401mil|Location2.X=2910.525mil|Location1.Y=1859.16mil|Location2.Y=1868.284mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901.401mil|Location2.X=2910.525mil|Location1.Y=1859.16mil|Location2.Y=1868.284mil|Absolute=True">Clearance Constraint: (0.174mm &lt; 0.2mm) Between Pad C1-2(48.1mm,22.3mm) on Top Layer And Track (48.1mm,21.292mm)(49.062mm,22.254mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2876.772mil|Location2.X=2885.896mil|Location1.Y=1817.717mil|Location2.Y=1826.841mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2876.772mil|Location2.X=2885.896mil|Location1.Y=1817.717mil|Location2.Y=1826.841mil|Absolute=True">Clearance Constraint: (0.181mm &lt; 0.2mm) Between Pad C13-1(48.1mm,21.25mm) on Top Layer And Track (47.16mm,21.24mm)(47.701mm,20.699mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2879.296mil|Location2.X=2888.42mil|Location1.Y=1817.289mil|Location2.Y=1826.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2879.296mil|Location2.X=2888.42mil|Location1.Y=1817.289mil|Location2.Y=1826.412mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Pad C13-1(48.1mm,21.25mm) on Top Layer And Track (47.701mm,20.699mm)(48.598mm,20.699mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2915.912mil|Location2.X=2925.036mil|Location1.Y=1846.618mil|Location2.Y=1855.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2915.912mil|Location2.X=2925.036mil|Location1.Y=1846.618mil|Location2.Y=1855.742mil|Absolute=True">Clearance Constraint: (0.198mm &lt; 0.2mm) Between Pad C13-2(49.1mm,21.25mm) on Top Layer And Track (48.1mm,21.292mm)(49.062mm,22.254mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3859.984mil|Location2.X=3869.108mil|Location1.Y=1827.49mil|Location2.Y=1836.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3859.984mil|Location2.X=3869.108mil|Location1.Y=1827.49mil|Location2.Y=1836.614mil|Absolute=True">Clearance Constraint: (0.154mm &lt; 0.2mm) Between Pad C5-1(72.455mm,21.488mm) on Top Layer And Track (72.525mm,20.508mm)(73.455mm,21.438mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3160.822mil|Location2.X=3169.946mil|Location1.Y=2344.936mil|Location2.Y=2354.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3160.822mil|Location2.X=3169.946mil|Location1.Y=2344.936mil|Location2.Y=2354.061mil|Absolute=True">Clearance Constraint: (0.198mm &lt; 0.2mm) Between Pad Q2-2(55.4mm,33.777mm) on Top Layer And Track (54.8mm,32mm)(54.8mm,35.6mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2925.058mil|Location2.X=2934.182mil|Location1.Y=2344.936mil|Location2.Y=2354.06mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2925.058mil|Location2.X=2934.182mil|Location1.Y=2344.936mil|Location2.Y=2354.06mil|Absolute=True">Clearance Constraint: (0.198mm &lt; 0.2mm) Between Pad Q4-2(49.412mm,33.777mm) on Top Layer And Track (48.812mm,32mm)(48.812mm,35.6mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2688.381mil|Location2.X=2697.505mil|Location1.Y=2344.936mil|Location2.Y=2354.06mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2688.381mil|Location2.X=2697.505mil|Location1.Y=2344.936mil|Location2.Y=2354.06mil|Absolute=True">Clearance Constraint: (0.198mm &lt; 0.2mm) Between Pad Q6-2(43.4mm,33.777mm) on Top Layer And Track (42.8mm,32mm)(42.8mm,35.6mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2451.176mil|Location2.X=2460.3mil|Location1.Y=2344.936mil|Location2.Y=2354.061mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2451.176mil|Location2.X=2460.3mil|Location1.Y=2344.936mil|Location2.Y=2354.061mil|Absolute=True">Clearance Constraint: (0.198mm &lt; 0.2mm) Between Pad Q8-2(37.375mm,33.777mm) on Top Layer And Track (36.775mm,32mm)(36.775mm,35.6mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3849.847mil|Location2.X=3858.971mil|Location1.Y=1912.761mil|Location2.Y=1921.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3849.847mil|Location2.X=3858.971mil|Location1.Y=1912.761mil|Location2.Y=1921.885mil|Absolute=True">Clearance Constraint: (0.196mm &lt; 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (72.132mm,23.318mm)(72.15mm,23.3mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.363mil|Location2.X=3882.487mil|Location1.Y=1895.044mil|Location2.Y=1904.168mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.363mil|Location2.X=3882.487mil|Location1.Y=1895.044mil|Location2.Y=1904.168mil|Absolute=True">Clearance Constraint: (0.199mm &lt; 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (73.453mm,21.491mm)(73.453mm,23.297mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.312mil|Location2.X=3882.436mil|Location1.Y=1912.761mil|Location2.Y=1921.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.312mil|Location2.X=3882.436mil|Location1.Y=1912.761mil|Location2.Y=1921.885mil|Absolute=True">Clearance Constraint: (0.196mm &lt; 0.2mm) Between Pad U2-2(72.8mm,23.3mm) on Top Layer And Track (73.45mm,23.3mm)(73.453mm,23.297mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2507.676mil|Location2.X=2516.8mil|Location1.Y=2735.596mil|Location2.Y=2744.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2507.676mil|Location2.X=2516.8mil|Location1.Y=2735.596mil|Location2.Y=2744.72mil|Absolute=True">Clearance Constraint: (0.169mm &lt; 0.2mm) Between Track (38.225mm,38.9mm)(38.225mm,47.125mm) on Top Layer And Via (38.8mm,44.2mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2688.286mil|Location2.X=2697.41mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2688.286mil|Location2.X=2697.41mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True">Clearance Constraint: (0.194mm &lt; 0.2mm) Between Track (42.8mm,32mm)(42.8mm,35.6mm) on Top Layer And Via (43.4mm,34.9mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2924.735mil|Location2.X=2933.859mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2924.735mil|Location2.X=2933.859mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True">Clearance Constraint: (0.182mm &lt; 0.2mm) Between Track (48.812mm,32mm)(48.812mm,35.6mm) on Top Layer And Via (49.4mm,34.9mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3128.859mil|Location2.X=3137.983mil|Location1.Y=1948.194mil|Location2.Y=1957.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3128.859mil|Location2.X=3137.983mil|Location1.Y=1948.194mil|Location2.Y=1957.318mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (54.4mm,23.8mm)(54.4mm,25.4mm) on Bottom Layer And Via (53.8mm,24.2mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3160.727mil|Location2.X=3169.851mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3160.727mil|Location2.X=3169.851mil|Location1.Y=2369.454mil|Location2.Y=2378.578mil|Absolute=True">Clearance Constraint: (0.194mm &lt; 0.2mm) Between Track (54.8mm,32mm)(54.8mm,35.6mm) on Top Layer And Via (55.4mm,34.9mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3814.336mil|Location2.X=3823.46mil|Location1.Y=1798.572mil|Location2.Y=1807.696mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3814.336mil|Location2.X=3823.46mil|Location1.Y=1798.572mil|Location2.Y=1807.696mil|Absolute=True">Clearance Constraint: (0.191mm &lt; 0.2mm) Between Track (70.75mm,20.05mm)(72.465mm,20.05mm) on Top Layer And Via (71.6mm,20.8mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.457mil|Location2.X=3882.581mil|Location1.Y=1873.391mil|Location2.Y=1882.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3873.457mil|Location2.X=3882.581mil|Location1.Y=1873.391mil|Location2.Y=1882.515mil|Absolute=True">Clearance Constraint: (0.194mm &lt; 0.2mm) Between Track (73.453mm,21.491mm)(73.453mm,23.297mm) on Top Layer And Via (72.7mm,22.3mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.089mil|Location2.X=1954.213mil|Location1.Y=1546.064mil|Location2.Y=1555.238mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.089mil|Location2.X=1954.213mil|Location1.Y=1546.064mil|Location2.Y=1555.238mil|Absolute=True">Clearance Constraint: (0.162mm &lt; 0.2mm) Between Via (23.8mm,14.2mm) from Top Layer to Bottom Layer And Via (24.4mm,13.8mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDTDOIXA5Q4ZXNEBROYRVQSPX4UEIHTO22HTFU2WMO0XYT2KANVWIN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2822.835mil|Location2.X=2907.48mil|Location1.Y=2248.031mil|Location2.Y=2387.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2822.835mil|Location2.X=2907.48mil|Location1.Y=2248.031mil|Location2.Y=2387.795mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R17-1(46.65mm,32mm) on Top Layer And Pad C14-1(47.95mm,34.8mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2630.906mil|Location2.X=2720.661mil|Location1.Y=2352.362mil|Location2.Y=2387.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2630.906mil|Location2.X=2720.661mil|Location1.Y=2352.362mil|Location2.Y=2387.795mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C17-1(41.925mm,34.8mm) on Top Layer And Via (43.4mm,34.9mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3295.276mil|Location2.X=3379.921mil|Location1.Y=2248.032mil|Location2.Y=2387.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3295.276mil|Location2.X=3379.921mil|Location1.Y=2248.032mil|Location2.Y=2387.795mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R5-1(58.65mm,32mm) on Top Layer And Pad C2-1(59.95mm,34.8mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3059.512mil|Location2.X=3144.157mil|Location1.Y=2248.031mil|Location2.Y=2387.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3059.512mil|Location2.X=3144.157mil|Location1.Y=2248.031mil|Location2.Y=2387.795mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R9-1(52.662mm,32mm) on Top Layer And Pad C3-1(53.962mm,34.8mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3104.787mil|Location2.X=3193.102mil|Location1.Y=2352.362mil|Location2.Y=2387.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3104.787mil|Location2.X=3193.102mil|Location1.Y=2352.362mil|Location2.Y=2387.795mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C3-1(53.962mm,34.8mm) on Top Layer And Via (55.4mm,34.9mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3214.567mil|Location2.X=3285.433mil|Location1.Y=2015.748mil|Location2.Y=2078.74mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3214.567mil|Location2.X=3285.433mil|Location1.Y=2015.748mil|Location2.Y=2078.74mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R28-1(56.6mm,26.1mm) on Top Layer And Pad R29-1(57.7mm,27.1mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3106.11mil|Location2.X=3242.126mil|Location1.Y=1940.756mil|Location2.Y=2039.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\github\DebugTool\HARDWARE\YFCX_4S5P_ZJB_V10_260724\YFCX_4S5P_ZJB_V10_260724.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3106.11mil|Location2.X=3242.126mil|Location1.Y=1940.756mil|Location2.Y=2039.37mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Via (53.8mm,24.2mm) from Top Layer to Bottom Layer And Pad R28-1(56.6mm,26.1mm) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
